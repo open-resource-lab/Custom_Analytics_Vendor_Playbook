@@ -341,9 +341,7 @@ button{font-family:inherit;color:inherit}
 
 <section class="panel" id="p-ask">
  <div class="sec"><h2>What do you want to know?</h2><p>Pick a business question to get the exact view to build, step by step.</p></div>
- <div class="qgrid" id="qgrid"></div><div id="recipe"></div>
- <div class="diagram"><h4>Explain a change. What changed?</h4><p class="small" style="text-align:center;margin:-4px 0 14px">Different changes have different drivers. Pick the one you see to get the metrics to check.</p><div class="chg"><div class="chgbtns" id="chgbtns"></div><div id="chgbody"></div></div></div>
-</section>
+ <div class="qgrid" id="qgrid"></div><div id="recipe"></div></section>
 
 <section class="panel" id="p-views">
  <div class="sec"><h2>Manufacturing or Sourcing?</h2><p>The View dropdown decides which products and sales are counted. Click the circles, or answer 3 questions.</p></div>
@@ -472,10 +470,10 @@ function wiz(){const id=path[path.length-1],n=WIZ[id];
   const b=$('#wb');b&&(b.onclick=()=>{path.pop();wiz();});const r=$('#wr');r&&(r.onclick=()=>{path=['start'];wiz();});}
 wiz();
 /* what changed? */
-$('#chgbtns').innerHTML=D2.changes.map((c,i)=>`<button class="chgb" data-i="${i}">${c.t}</button>`).join('');
+if($('#chgbtns')){$('#chgbtns').innerHTML=D2.changes.map((c,i)=>`<button class="chgb" data-i="${i}">${c.t}</button>`).join('');
 function chg(i){const c=D2.changes[i];$$('.chgb').forEach((b,j)=>b.classList.toggle('on',j===i));
   $('#chgbody').innerHTML=`<p class="chgi">${c.intro}</p><div class="chgd">`+c.d.map((d,j)=>`<div class="chgc"><span class="k">${j+1}) ${d.k}</span><b>${d.m}</b><small>${d.x}</small></div>`).join('')+`</div><p class="small chgw">${D2.where}</p>`;}
-$$('.chgb').forEach(b=>b.onclick=()=>chg(+b.dataset.i));chg(0);
+$$('.chgb').forEach(b=>b.onclick=()=>chg(+b.dataset.i));chg(0);}
 /* AI prompt builder */
 const AI=D2.ai,aiv=id=>+$('#'+id).value;
 function aiTxt(){const f=$('#ai_f').value.trim();const t=`Create ${AI.t[aiv('ai_t')]} of ${AI.g[aiv('ai_g')]}${AI.l[aiv('ai_l')]} for ${AI.p[aiv('ai_p')]}${AI.c[aiv('ai_c')]}${f?', only for '+f:''}`;$('#ai_out').textContent='"'+t+'"';return t;}
